@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - HeyGIA Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="d-flex flex-column bg-white">
+    <div class="page page-center">
+      <div class="container container-tight py-4">
+        <div class="card card-md auth-card">
+          <div class="card-body">
+            <div class="text-center mb-4">
+              <a
+                href="."
+                class="navbar-brand navbar-brand-autodark d-inline-block"
+              >
+                <img src="img/file.svg" alt="HeyGIA Logo" height="50" />
+              </a>
+            </div>
+            <h2 class="h2 text-center mb-4">Acceso al Dashboard</h2>
+
+            <!-- Nav tabs -->
+            <ul class="nav nav-tabs mb-3" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-tab="login" type="button">
+                  Iniciar Sesión
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="register" type="button">
+                  Registrarse
+                </button>
+              </li>
+            </ul>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+              <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input
+                  type="text"
+                  id="loginUsername"
+                  class="form-control"
+                  placeholder="Ingrese su usuario"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  class="form-control"
+                  placeholder="Ingrese su contraseña"
+                  required
+                />
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary w-100">
+                  Iniciar Sesión
+                </button>
+              </div>
+              <div
+                id="loginError"
+                class="alert alert-danger mt-3"
+                style="display: none"
+              ></div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" style="display: none">
+              <div class="mb-3">
+                <label class="form-label">Usuario</label>
+                <input
+                  type="text"
+                  id="registerUsername"
+                  class="form-control"
+                  placeholder="Elija un usuario"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input
+                  type="password"
+                  id="registerPassword"
+                  class="form-control"
+                  placeholder="Elija una contraseña"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Confirmar Contraseña</label>
+                <input
+                  type="password"
+                  id="registerConfirmPassword"
+                  class="form-control"
+                  placeholder="Confirme su contraseña"
+                  required
+                />
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn btn-primary w-100">
+                  Registrarse
+                </button>
+              </div>
+              <div
+                id="registerError"
+                class="alert alert-danger mt-3"
+                style="display: none"
+              ></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/js/tabler.min.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

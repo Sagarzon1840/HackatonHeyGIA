@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - HeyGIA</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Navbar -->
+      <header class="navbar navbar-expand-md navbar-light d-print-none">
+        <div class="container-xl">
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar-menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="navbar-brand d-flex align-items-center pe-0 pe-md-3">
+            <a href="." class="d-flex align-items-center text-decoration-none">
+              <img
+                src="img/file.svg"
+                alt="HeyGIA Logo"
+                height="28"
+                class="me-2"
+              />
+              <span class="navbar-brand-text">Dashboard</span>
+            </a>
+          </div>
+          <div class="navbar-nav flex-row order-md-last align-items-center">
+            <div class="nav-item d-none d-md-flex me-3">
+              <span id="currentUser" class="text-muted small"></span>
+            </div>
+            <div class="nav-item me-2">
+              <button
+                id="startTourBtn"
+                class="btn btn-sm btn-outline-primary d-inline-flex align-items-center"
+              >
+                <i class="ti ti-help me-1"></i>
+                <span>Tour Guiado</span>
+              </button>
+            </div>
+            <div class="nav-item">
+              <button
+                id="logoutBtn"
+                class="btn btn-sm btn-outline-danger d-inline-flex align-items-center"
+              >
+                <i class="ti ti-logout me-1"></i>
+                <span>Cerrar Sesión</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-wrapper">
+        <div class="page-header d-print-none">
+          <div class="container-xl">
+            <div class="row g-2 align-items-center">
+              <div class="col">
+                <h2 class="page-title">Panel de Control</h2>
+                <div class="text-muted mt-1">
+                  Sistema de seguimiento de clientes HeyGIA
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-body">
+          <div class="container-xl">
+            <!-- KPIs Section -->
+            <div class="row row-deck row-cards mb-3" id="kpi-section">
+              <div class="col-sm-6 col-lg-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Total Créditos Usados</div>
+                    </div>
+                    <div class="h1 mb-3" id="totalCredits">0</div>
+                    <div class="d-flex mb-2">
+                      <div>Créditos consumidos en todas las operaciones</div>
+                    </div>
+                    <div class="progress progress-sm">
+                      <div
+                        class="progress-bar bg-primary"
+                        style="width: 100%"
+                        role="progressbar"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Equivalente en USD</div>
+                    </div>
+                    <div class="h1 mb-3 text-success" id="totalUSD">$0.00</div>
+                    <div class="d-flex mb-2">
+                      <div>Conversión a dólares (10 créditos = $0.07)</div>
+                    </div>
+                    <div class="progress progress-sm">
+                      <div
+                        class="progress-bar bg-success"
+                        style="width: 100%"
+                        role="progressbar"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-lg-4">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Total Éxitos</div>
+                    </div>
+                    <div class="h1 mb-3 text-green" id="totalSuccess">0</div>
+                    <div class="d-flex mb-2">
+                      <div>Clientes que completaron exitosamente</div>
+                    </div>
+                    <div class="progress progress-sm">
+                      <div
+                        class="progress-bar bg-green"
+                        style="width: 100%"
+                        role="progressbar"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart and Table Section - Two Columns -->
+            <div class="row row-deck row-cards g-3" style="min-height: 500px">
+              <!-- Chart Section - Left Column -->
+              <div class="col-lg-6 col-md-12 d-flex">
+                <div class="card h-100 w-100" id="chart-section">
+                  <div class="card-header">
+                    <h3 class="card-title">Top Categorías por Créditos</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="w-100 h-100">
+                      <canvas id="creditsChart"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Table Section - Right Column -->
+              <div class="col-lg-6 col-md-12 d-flex">
+                <div class="card h-100 w-100" id="table-section">
+                  <div class="card-header">
+                    <h3 class="card-title">Resumen por Categoría</h3>
+                  </div>
+                  <div class="card-body p-0 d-flex flex-column">
+                    <div class="table-responsive flex-fill">
+                      <table
+                        class="table table-vcenter card-table table-striped table-hover mb-0"
+                        id="categoryTable"
+                      >
+                        <thead class="sticky-top bg-white">
+                          <tr>
+                            <th>Categoría</th>
+                            <th class="text-center">Créditos</th>
+                            <th class="text-center w-1">Acciones</th>
+                          </tr>
+                        </thead>
+                        <tbody id="categoryTableBody">
+                          <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Detail Modal -->
+    <div
+      class="modal modal-blur fade"
+      id="categoryModal"
+      tabindex="-1"
+      role="dialog"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-fullscreen-lg-down modal-dialog-centered modal-dialog-scrollable"
+        role="document"
+        style="max-width: 95%"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="categoryModalTitle">
+              Información de Categoría
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Pagination Controls Top -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex align-items-center flex-wrap">
+                <label class="me-2 mb-0">Mostrar:</label>
+                <select
+                  class="form-select form-select-sm"
+                  style="width: auto"
+                  onchange="changeItemsPerPage(this.value)"
+                >
+                  <option value="5">5 registros</option>
+                  <option value="10" selected>10 registros</option>
+                  <option value="20">20 registros</option>
+                  <option value="50">50 registros</option>
+                </select>
+                <span class="ms-2 text-muted small" id="paginationInfo"
+                  >Mostrando 1 - 10 de 100 registros</span
+                >
+              </div>
+              <div class="d-flex gap-2">
+                <button
+                  class="btn btn-sm btn-outline-primary d-inline-flex align-items-center"
+                  id="prevPage"
+                  onclick="changePage('prev')"
+                >
+                  <i class="ti ti-chevron-left me-1"></i>
+                  <span>Anterior</span>
+                </button>
+                <button class="btn btn-sm btn-outline-primary disabled">
+                  <span>Página</span>
+                  <span id="currentPageNum" class="mx-1">1</span>
+                  <span>de</span>
+                  <span id="totalPages" class="ms-1">1</span>
+                </button>
+                <button
+                  class="btn btn-sm btn-outline-primary d-inline-flex align-items-center"
+                  id="nextPage"
+                  onclick="changePage('next')"
+                >
+                  <span>Siguiente</span>
+                  <i class="ti ti-chevron-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table
+                class="table table-vcenter table-striped table-hover"
+                id="actionsTable"
+              >
+                <thead>
+                  <tr>
+                    <th>ID Cliente</th>
+                    <th>Fecha/Hora</th>
+                    <th>Tipo</th>
+                    <th>Créditos</th>
+                    <th>Descripción</th>
+                    <th class="text-center">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="actionsTableBody">
+                  <!-- Data will be populated by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lead Detail Modal -->
+    <div
+      class="modal modal-blur fade"
+      id="leadModal"
+      tabindex="-1"
+      role="dialog"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-fullscreen-lg-down modal-dialog-centered modal-dialog-scrollable"
+        role="document"
+        style="max-width: 90%"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="leadModalTitle">
+              Información del Cliente
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Lead Summary -->
+            <div class="card mb-3">
+              <div class="card-header">
+                <h3 class="card-title">Resumen del Cliente</h3>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6 col-xl-4 mb-3">
+                    <div class="text-muted">ID Cliente</div>
+                    <div class="h4" id="leadId"></div>
+                  </div>
+                  <div class="col-md-6 col-xl-4 mb-3">
+                    <div class="text-muted">Estado</div>
+                    <div class="h4" id="leadStatus"></div>
+                  </div>
+                  <div class="col-md-6 col-xl-4 mb-3">
+                    <div class="text-muted">Total Créditos</div>
+                    <div class="h4 text-primary" id="leadCredits"></div>
+                  </div>
+                  <div class="col-md-6 col-xl-4 mb-3">
+                    <div class="text-muted">Éxito</div>
+                    <div id="leadSuccess"></div>
+                  </div>
+                  <div class="col-md-6 col-xl-4 mb-3">
+                    <div class="text-muted">Interesado</div>
+                    <div id="leadInterested"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Historial de Actividades</h3>
+              </div>
+              <div class="card-body">
+                <ul class="timeline" id="leadTimeline">
+                  <!-- Timeline will be populated by JavaScript -->
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/js/tabler.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/tour.js"></script>
+  </body>
+</html>
